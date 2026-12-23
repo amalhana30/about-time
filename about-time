@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D9EAFA">
+
+<title>About Time. — The Single Logbook</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ink: #263c60;
+  --display: 'Bodoni Moda', Didot, Georgia, serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(145deg, #c2e0fa, #e6d6f1);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100svh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  border: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  position: relative;
+  isolation: isolate;
+  max-width: 500px;
+  min-height: 100svh;
+  margin: auto;
+  overflow: hidden;
+  background: linear-gradient(
+    155deg,
+    #e8eddd,
+    #d3e6f7 40%,
+    #efd8f1 73%,
+    #cce7e4
+  );
+  box-shadow: 0 0 55px #4b689633;
+}
+
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 38px 0 auto;
+  height: min(150vw, 750px);
+  background: url('hero.png') center top / 100% auto no-repeat;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    transparent 100%
+  );
+
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 0%,
+    black 82%,
+    transparent 100%
+  );
+
+  pointer-events: none;
+}
+
+header {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 22px 0;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 23px;
+  letter-spacing: -.7px;
+}
+
+.menu {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-content: center;
+  border: 1px solid #ffffffd9;
+  border-radius: 50%;
+  background: #ffffff69;
+  box-shadow: inset 0 1px 1px white;
+  backdrop-filter: blur(12px);
+}
+
+.menu span {
+  display: block;
+  width: 18px;
+  height: 1.5px;
+  background: #263c60;
+  margin: 3px 0;
+}
+
+main {
+  text-align: center;
+  padding: 12px 24px 28px;
+}
+
+h1 {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(52px, 13.7vw, 72px);
+  line-height: 1.12;
+  letter-spacing: -2.5px;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.subtitle {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3.5px;
+  margin: 7px 0 0;
+  font-weight: 700;
+}
+
+.stage {
+  height: clamp(250px, 74vw, 370px);
+}
+
+.tagline {
+  font-size: 16px;
+  line-height: 1.55;
+  color: #263c60;
+  max-width: 330px;
+  margin: 0 auto;
+}
+
+.tagline strong {
+  display: block;
+  font-family: var(--display);
+  font-size: 31px;
+  line-height: 1.15;
+  letter-spacing: -.65px;
+  font-weight: 400;
+  font-style: italic;
+  margin-top: 6px;
+}
+
+.actions {
+  display: grid;
+  gap: 10px;
+  max-width: 350px;
+  margin: 24px auto 0;
+}
+
+.primary,
+.secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 54px;
+  padding: 14px 20px;
+  border-radius: 40px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .18s;
+}
+
+.primary {
+  color: #253d59;
+  background: linear-gradient(
+    108deg,
+    #fff8fa,
+    #f1dbed 48%,
+    #e4ddfc
+  );
+  border: 1px solid white;
+  box-shadow:
+    inset 0 2px 3px #fff,
+    0 9px 24px #6c78b32b;
+}
+
+.secondary {
+  background: #ffffff3b;
+  border: 1px solid #ffffffa8;
+  box-shadow: inset 0 1px 1px #ffffff90;
+  min-height: 46px;
+  font-weight: 400;
+}
+
+.primary:active,
+.secondary:active {
+  transform: scale(.98);
+}
+
+footer {
+  padding: 0 22px 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #425777;
+  line-height: 1.5;
+}
+
+footer button {
+  background: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 8px 12px;
+}
+
+dialog {
+  width: min(92vw, 440px);
+  border: 1px solid white;
+  border-radius: 28px;
+  padding: 25px;
+  box-shadow: 0 20px 80px #253a6450;
+  color: var(--ink);
+  background: linear-gradient(
+    145deg,
+    #f6f8ff,
+    #fbedf5
+  );
+}
+
+dialog::backdrop {
+  background: #344c7859;
+  backdrop-filter: blur(9px);
+}
+
+dialog h2 {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 35px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 12px 0;
+}
+
+dialog p,
+dialog li {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+dialog li {
+  margin: 10px 0;
+}
+
+.close {
+  display: block;
+  margin-left: auto;
+  border-radius: 50%;
+  height: 40px;
+  width: 40px;
+  background: #ffffffb8;
+  font-size: 25px;
+}
+
+.links {
+  display: grid;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.links button {
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border-radius: 15px;
+  background: #ffffffc9;
+  font-weight: 700;
+}
+
+@media (min-width: 501px) {
+  .art {
+    height: 750px;
+  }
+  .stage {
+    height: 360px;
+  }
+}
+
+@media (max-width: 360px) {
+  header {
+    padding-inline: 16px;
+  }
+  main {
+    padding-inline: 18px;
+  }
+  .subtitle {
+    letter-spacing: 2.4px;
+  }
+  .tagline strong {
+    font-size: 28px;
+  }
+  .stage {
+    height: 74vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div class="art"
+    role="img"
+    aria-label="Iridescent crystal heart in a dreamy pastel sky">
+  </div>
+
+  <header>
+    <span class="wordmark">About Time.</span>
+
+    <button class="menu"
+      aria-label="Open menu"
+      onclick="openPanel('menu')">
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <h1>About Time.</h1>
+
+    <p class="subtitle">The Single Logbook</p>
+
+    <div class="stage" aria-hidden="true"></div>
+
+    <p class="tagline">
+      They say, ‘you’ll find your person
+      when the time is right’.
+      <strong>Well, it’s about time.</strong>
+    </p>
+
+    <div class="actions">
+
+      <button class="primary"
+        onclick="openPanel('apply')">
+        Apply for membership ♡
+      </button>
+
+      <button class="secondary"
+        onclick="openPanel('members')">
+        Member login
+      </button>
+
+    </div>
+
+  </main>
+
+  <footer>
+
+    Private introductions for people ready for marriage.
+
+    <div>
+      <button onclick="openPanel('about')">
+        How it works
+      </button>
+
+      <button onclick="openPanel('privacy')">
+        Privacy
+      </button>
+    </div>
+
+  </footer>
+
+</div>
+
+<dialog id="panel">
+
+  <button class="close"
+    aria-label="Close"
+    onclick="document.getElementById('panel').close()">
+    ×
+  </button>
+
+  <div id="panelBody"></div>
+
+</dialog>
+
+<script>
+
+const panel = document.getElementById('panel');
+
+const content = {
+
+  menu: `
+    <h2>About Time.</h2>
+
+    <div class="links">
+      <button onclick="openPanel('about')">
+        How it works
+      </button>
+
+      <button onclick="openPanel('apply')">
+        Apply for membership
+      </button>
+
+      <button onclick="openPanel('members')">
+        Member login
+      </button>
+
+      <button onclick="openPanel('privacy')">
+        Privacy
+      </button>
+    </div>
+  `,
+
+  about: `
+    <h2>A little help from Cupid.</h2>
+
+    <ol>
+      <li>Apply privately and tell us about yourself.</li>
+      <li>Cupid reviews your application and preferences.</li>
+      <li>Receive one curated, anonymous Match Card at a time.</li>
+      <li>If both are interested, mutually agree to reveal and exchange contact details.</li>
+    </ol>
+
+    <button class="primary"
+      onclick="openPanel('apply')">
+      Apply for membership
+    </button>
+  `,
+
+  apply: `
+    <h2>It starts with you.</h2>
+
+    <p>ABOUT TIME. is a free, application-based introduction project for adults who are ready for marriage.</p>
+
+    <p>Applications are not open yet.</p>
+
+    <button class="primary"
+      onclick="panel.close()">
+      Back to home
+    </button>
+  `,
+
+  members: `
+    <h2>Welcome back.</h2>
+
+    <p>Your private dashboard is coming soon.</p>
+
+    <button class="primary"
+      onclick="panel.close()">
+      Back to home
+    </button>
+  `,
+
+  privacy: `
+    <h2>Made for discretion.</h2>
+
+    <p>No public member directory. No public photographs. Introductions will be anonymous until mutual agreement.</p>
+
+    <p>This preview does not collect personal information.</p>
+
+    <button class="primary"
+      onclick="panel.close()">
+      Back to home
+    </button>
+  `
+
+};
+
+function openPanel(view) {
+  document.getElementById('panelBody').innerHTML =
+    content[view];
+
+  if (!panel.open) {
+    panel.showModal();
+  }
+}
+
+</script>
+
+</body>
+</html>

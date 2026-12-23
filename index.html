@@ -484,6 +484,10 @@ const content = {
 };
 
 function openPanel(view) {
+  if (view === 'apply') {
+    window.location.href = 'apply.html';
+    return;
+  }
   document.getElementById('panelBody').innerHTML =
     content[view];
 

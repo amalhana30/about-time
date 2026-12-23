@@ -4,11 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Apply — About Time.</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+<link rel="preload" href="hero.webp" as="image">
+
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -17,12 +21,7 @@ body {
   margin: 0;
   font-family: 'DM Sans', sans-serif;
   color: #263c60;
-  background: linear-gradient(
-    145deg,
-    #c5e4f8,
-    #f3d9ec,
-    #e0dcfa
-  );
+  background: linear-gradient(145deg,#c5e4f8,#f3d9ec,#e0dcfa);
 }
 
 .app {
@@ -31,28 +30,35 @@ body {
   margin: auto;
   padding: 24px;
   background:
-    radial-gradient(at 10% 10%, #fff2c6, transparent 35%),
-    radial-gradient(at 95% 40%, #f5cce4, transparent 40%),
-    linear-gradient(145deg, #d5e9fa, #ece1fa);
+    radial-gradient(at 10% 10%,#fff2c6,transparent 35%),
+    radial-gradient(at 95% 40%,#f5cce4,transparent 40%),
+    linear-gradient(145deg,#d5e9fa,#ece1fa);
 }
 
 header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 25px;
+  padding-bottom: 20px;
 }
 
 .logo {
-  font-family: 'Bodoni Moda', Georgia, serif;
+  font-family: 'Bodoni Moda',Georgia,serif;
   font-style: italic;
   font-size: 28px;
 }
 
 .home {
-  font-size: 13px;
   color: #263c60;
+  font-size: 14px;
   text-decoration: none;
+}
+
+.preview {
+  text-align: center;
+  font-size: 12px;
+  color: #526782;
+  margin-bottom: 20px;
 }
 
 .progress {
@@ -64,8 +70,8 @@ header {
 .progress span {
   flex: 1;
   height: 4px;
-  border-radius: 10px;
   background: #ffffff90;
+  border-radius: 10px;
 }
 
 .progress .active {
@@ -84,21 +90,15 @@ header {
   height: 76px;
   flex-shrink: 0;
   border-radius: 50%;
-  background:
-    url('hero.webp')
-    center / cover;
+  background: url('hero.webp') center / cover;
   border: 2px solid white;
   box-shadow: 0 8px 25px #7289b540;
   animation: float 5s ease-in-out infinite;
 }
 
 @keyframes float {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
+  0%,100% {transform:translateY(0);}
+  50% {transform:translateY(-5px);}
 }
 
 .message {
@@ -107,8 +107,8 @@ header {
   backdrop-filter: blur(15px);
   border: 1px solid white;
   border-radius: 20px 20px 20px 5px;
-  line-height: 1.5;
   font-size: 15px;
+  line-height: 1.5;
 }
 
 .card {
@@ -130,31 +130,24 @@ header {
 }
 
 @keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from {opacity:0;transform:translateY(8px);}
+  to {opacity:1;transform:translateY(0);}
 }
 
-h1,
-h2 {
-  font-family: 'Bodoni Moda', Georgia, serif;
+h1,h2 {
+  font-family: 'Bodoni Moda',Georgia,serif;
   font-style: italic;
   font-weight: 500;
   margin-top: 0;
   line-height: 1.2;
 }
 
-h1 {
-  font-size: 38px;
-}
+h1 {font-size:38px;}
+h2 {font-size:31px;}
 
-h2 {
-  font-size: 30px;
+h3 {
+  font-size: 17px;
+  margin: 26px 0 8px;
 }
 
 p {
@@ -170,9 +163,7 @@ label {
   font-weight: 600;
 }
 
-input,
-select,
-textarea {
+input,select,textarea {
   width: 100%;
   border: 1px solid #dce0ec;
   border-radius: 14px;
@@ -184,8 +175,54 @@ textarea {
 }
 
 textarea {
-  min-height: 95px;
+  min-height: 100px;
   resize: vertical;
+}
+
+.small {
+  color: #526782;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.subcard {
+  margin-top: 14px;
+  padding: 15px;
+  border: 1px solid white;
+  border-radius: 18px;
+  background: #edf0fc;
+}
+
+.subcard label:first-child {
+  margin-top: 0;
+}
+
+.honest {
+  background: linear-gradient(
+    135deg,
+    #f5dfec,
+    #e5e0fa
+  );
+  padding: 18px;
+  margin-top: 25px;
+  border: 1px solid white;
+  border-radius: 20px;
+}
+
+.honest h3 {
+  margin-top: 0;
+  font-family: 'Bodoni Moda',Georgia,serif;
+  font-style: italic;
+  font-size: 25px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  padding: 14px 18px;
+  color: #263c60;
+  border-radius: 30px;
+  border: 1px solid white;
 }
 
 .buttons {
@@ -194,44 +231,128 @@ textarea {
   margin-top: 24px;
 }
 
-button {
-  font: inherit;
-  cursor: pointer;
-  border-radius: 40px;
-  padding: 15px 20px;
-  border: 1px solid white;
-  min-height: 48px;
-  color: #263c60;
-}
-
 .next {
   flex: 1;
   font-weight: 700;
-  background: linear-gradient(
-    110deg,
-    #c4def6,
-    #f5cce5,
-    #dbd2f6
-  );
+  background: linear-gradient(110deg,#c4def6,#f5cce5,#dbd2f6);
   box-shadow: 0 7px 18px #8791b829;
 }
 
-.back {
-  background: #ffffff80;
+.back,.add {
+  background: #ffffffb0;
 }
 
-.preview {
+.add {
+  width: 100%;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.remove {
+  background: #ffffff99;
+  padding: 8px 12px;
+  margin-top: 12px;
+  font-size: 13px;
+}
+
+.two-columns {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: 12px;
+}
+
+.choices {
+  display: flex;
+  gap: 10px;
+}
+
+.choices label {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid #dce0ec;
+}
+
+.choices input {
+  width: auto;
+  accent-color: #758dbb;
+}
+
+input[type=range] {
+  padding: 0;
+  accent-color: #8298ca;
+  cursor: pointer;
+}
+
+.scale-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
   font-size: 12px;
-  color: #4c6180;
-  text-align: center;
-  padding: 10px 0 20px;
+  color: #526782;
+  margin-top: 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-  }
+.scale-value {
+  display: block;
+  text-align: center;
+  font-family: 'Bodoni Moda',Georgia,serif;
+  font-size: 32px;
+  margin: 12px 0;
 }
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
+  margin: 15px 0;
+}
+
+.photo {
+  aspect-ratio: 3/4;
+  border: 1px dashed #a8afd1;
+  border-radius: 16px;
+  padding: 0;
+  background: #e6e7f8;
+  overflow: hidden;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.photo span {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 30px;
+}
+
+.error {
+  color: #994564;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media(prefers-reduced-motion:reduce) {
+  * {animation:none!important;}
+}
+
 </style>
 </head>
 
@@ -239,228 +360,803 @@ button {
 
 <div class="app">
 
-  <header>
-    <div class="logo">About Time.</div>
-    <a href="index.html" class="home">Home</a>
-  </header>
+<header>
+  <div class="logo">About Time.</div>
+  <a class="home" href="index.html">Home</a>
+</header>
 
-  <div class="preview">
-    Application preview · Please use fictional details only.
+<div class="preview">
+  Application preview · Use fictional details only
+</div>
+
+<div class="progress">
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<div class="companion">
+  <div class="muse"></div>
+  <div class="message" id="message"></div>
+</div>
+
+<div class="card">
+
+<!-- WELCOME -->
+
+<section class="step active">
+
+  <h1>Let's begin.</h1>
+
+  <p>
+    A private introduction experience
+    for people ready for marriage.
+  </p>
+
+  <p>
+    No swiping. No public profiles.
+    Just a little help from Cupid.
+  </p>
+
+  <p class="small">
+    For adults aged 18 and above who are never married,
+    divorced or widowed.
+  </p>
+
+  <div class="buttons">
+    <button class="next" onclick="go(1)">
+      Let's do this ♡
+    </button>
   </div>
 
-  <div class="progress" id="progress">
-    <span class="active"></span>
-    <span></span>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
+</section>
 
-  <div class="companion">
-    <div class="muse"></div>
-    <div class="message" id="message"></div>
-  </div>
+<!-- ABOUT YOU -->
 
-  <div class="card">
+<section class="step">
 
-    <section class="step active">
+  <h2>About you.</h2>
 
-      <h1>Let's begin.</h1>
+  <label for="name">Full name</label>
+  <input id="name" autocomplete="off">
 
-      <p>
-        A private introduction experience
-        for people ready for marriage.
-      </p>
+  <div class="two-columns">
 
-      <p>
-        No swiping. No public profiles.
-        Just a little help from Cupid.
-      </p>
+    <div>
+      <label for="age">Age</label>
+      <input id="age" type="number" min="18">
+    </div>
 
-      <div class="buttons">
-        <button class="next" onclick="go(1)">
-          Let's do this ♡
-        </button>
-      </div>
+    <div>
+      <label for="gender">Gender</label>
 
-    </section>
-
-    <section class="step">
-
-      <h2>About you.</h2>
-
-      <label>Full name</label>
-      <input placeholder="Your name">
-
-      <label>Age</label>
-      <input type="number" min="18"
-        placeholder="18 or above">
-
-      <label>Gender</label>
-      <select>
+      <select id="gender">
         <option value="">Select</option>
-        <option>Woman</option>
-        <option>Man</option>
-        <option>Another identity</option>
-        <option>Prefer not to say</option>
+        <option>Female</option>
+        <option>Male</option>
       </select>
-
-      <label>Current location</label>
-      <input placeholder="City and country">
-
-      <label>Nationality</label>
-      <input placeholder="Your nationality">
-
-      <label>Highest education</label>
-      <select>
-        <option value="">Select</option>
-        <option>Secondary education</option>
-        <option>Diploma</option>
-        <option>Bachelor's degree</option>
-        <option>Master's degree</option>
-        <option>Doctorate</option>
-        <option>Professional qualification</option>
-        <option>Other</option>
-      </select>
-
-      <label>Occupation</label>
-      <input placeholder="What do you do?">
-
-      <label>Religion (optional)</label>
-      <input placeholder="Your religion or beliefs">
-
-      <label>Religious practice (optional)</label>
-      <textarea placeholder="Anything you wish to share about your practice"></textarea>
-
-      <label>About yourself</label>
-      <textarea placeholder="A little about your personality, lifestyle and interests"></textarea>
-
-      <div class="buttons">
-        <button class="back" onclick="go(0)">Back</button>
-        <button class="next" onclick="go(2)">Continue</button>
-      </div>
-
-    </section>
-
-    <section class="step">
-
-      <h2>Your type.</h2>
-
-      <label>Preferred age range</label>
-      <input placeholder="e.g. 28–35">
-
-      <label>Preferred gender</label>
-      <select>
-        <option value="">Select</option>
-        <option>Woman</option>
-        <option>Man</option>
-        <option>Another identity</option>
-        <option>No preference</option>
-      </select>
-
-      <label>Location preferences</label>
-      <input placeholder="Malaysia, overseas, anywhere...">
-
-      <label>Education and occupation</label>
-      <textarea placeholder="Your preferences"></textarea>
-
-      <label>Religion and lifestyle</label>
-      <textarea placeholder="What matters to you?"></textarea>
-
-      <label>Physical attraction</label>
-      <textarea placeholder="Describe what you're generally attracted to"></textarea>
-
-      <label>Personality and values</label>
-      <textarea placeholder="Your ideal partner"></textarea>
-
-      <label>Deal-breakers</label>
-      <textarea placeholder="Anything important to you"></textarea>
-
-      <label>Marriage timeline</label>
-      <input placeholder="When do you hope to get married?">
-
-      <div class="buttons">
-        <button class="back" onclick="go(1)">Back</button>
-        <button class="next" onclick="go(3)">Continue</button>
-      </div>
-
-    </section>
-
-    <section class="step">
-
-      <h2>The final details.</h2>
-
-      <label>Photograph</label>
-
-      <p>
-        Photo uploads will be available once
-        private storage is ready.
-      </p>
-
-      <label>Instagram (optional)</label>
-      <input placeholder="@example">
-
-      <label>Email address</label>
-      <input type="email" placeholder="example@example.com">
-
-      <label>Phone number (optional)</label>
-      <input type="tel" placeholder="Example number">
-
-      <div class="buttons">
-        <button class="back" onclick="go(2)">Back</button>
-        <button class="next" onclick="go(4)">
-          Finish preview
-        </button>
-      </div>
-
-    </section>
-
-    <section class="step">
-
-      <h1>Here's to good timing.</h1>
-
-      <p>
-        You've completed the application preview.
-        No information has been submitted or saved.
-      </p>
-
-      <div class="buttons">
-        <button class="next"
-          onclick="window.location.href='index.html'">
-          Back to About Time.
-        </button>
-      </div>
-
-    </section>
+    </div>
 
   </div>
+
+  <label for="status">Marital status</label>
+
+  <select id="status">
+    <option value="">Select</option>
+    <option>Never married</option>
+    <option>Divorced</option>
+    <option>Widowed</option>
+  </select>
+
+  <label for="nationality">Nationality</label>
+  <input id="nationality">
+
+  <label for="location">Current location</label>
+  <input id="location" placeholder="City and country">
+
+  <label for="education">Highest education level</label>
+
+  <select id="education">
+    <option value="">Select</option>
+    <option>Primary school</option>
+    <option>Secondary school</option>
+    <option>Pre-university / Foundation</option>
+    <option>Certificate / Vocational qualification</option>
+    <option>Diploma</option>
+    <option>Bachelor's degree</option>
+    <option>Master's degree</option>
+    <option>PhD</option>
+  </select>
+
+  <h3>Education history</h3>
+
+  <p class="small">
+    Add your university or institution
+    and qualification, if applicable.
+  </p>
+
+  <div id="qualifications"></div>
+
+  <button class="add" onclick="addQualification()">
+    + Add qualification
+  </button>
+
+  <h3>Current work</h3>
+
+  <label for="employment">Employment status</label>
+
+  <select id="employment" onchange="updateWork()">
+    <option value="">Select</option>
+    <option>Employed</option>
+    <option>Self-employed</option>
+    <option>Business owner</option>
+    <option>Student</option>
+    <option>Not currently working</option>
+    <option>Other</option>
+  </select>
+
+  <label for="job">Job title / profession</label>
+  <input id="job" placeholder="e.g. Software engineer">
+
+  <label for="employer" id="employerLabel">
+    Employer / organisation
+  </label>
+
+  <input id="employer">
+
+  <label for="religion">Religion</label>
+
+  <select id="religion" onchange="religionQuestions()">
+    <option value="">Select</option>
+    <option>Islam</option>
+    <option>Christianity</option>
+    <option>Buddhism</option>
+    <option>Hinduism</option>
+    <option>Sikhism</option>
+    <option>Taoism</option>
+    <option>Other</option>
+    <option>No religion</option>
+    <option>Prefer not to say</option>
+  </select>
+
+  <div id="islamQuestions" class="subcard" hidden>
+
+    <h3 style="margin-top:0">
+      Your religious practice
+    </h3>
+
+    <label>Do you pray five times a day?</label>
+
+    <div class="choices">
+
+      <label>
+        <input type="radio" name="prayer" value="yes">
+        Yes
+      </label>
+
+      <label>
+        <input type="radio" name="prayer" value="no">
+        No
+      </label>
+
+    </div>
+
+    <label>Do you drink alcohol?</label>
+
+    <div class="choices">
+
+      <label>
+        <input type="radio" name="alcohol" value="yes">
+        Yes
+      </label>
+
+      <label>
+        <input type="radio" name="alcohol" value="no">
+        No
+      </label>
+
+    </div>
+
+    <label for="practice">
+      How practising would you consider yourself?
+    </label>
+
+    <output class="scale-value" id="practiceValue">
+      3 / 5
+    </output>
+
+    <input type="range"
+      id="practice"
+      min="1"
+      max="5"
+      value="3"
+      step="1"
+      oninput="showPractice()">
+
+    <div class="scale-labels">
+      <span>1 — Not practising</span>
+      <span>5 — Very practising</span>
+    </div>
+
+  </div>
+
+  <label for="height">Height (cm)</label>
+  <input id="height" type="number" min="1" placeholder="e.g. 170">
+
+  <label for="bmi">BMI category (self-reported)</label>
+
+  <select id="bmi">
+    <option value="">Select</option>
+    <option>Underweight</option>
+    <option>Normal</option>
+    <option>Overweight</option>
+    <option>Prefer not to say</option>
+  </select>
+
+  <div class="honest">
+
+    <h3>Let's be honest.</h3>
+
+    <label for="honestReason">
+      Honestly, I think the reason I haven't found
+      the one is because…
+    </label>
+
+    <select id="honestReason" onchange="showOtherReason()">
+      <option value="">Select</option>
+      <option>I've been single my whole life.</option>
+      <option>I just don't go out of the house.</option>
+      <option>I'm picky.</option>
+      <option>I'm too shy to make the first move.</option>
+      <option>I'm always busy with work.</option>
+      <option>I don't meet enough new people.</option>
+      <option>I don't like dating apps.</option>
+      <option>My past relationships didn't work out.</option>
+      <option>I haven't met the right person.</option>
+      <option>I only recently felt ready.</option>
+      <option>Other</option>
+      <option>Prefer not to say</option>
+    </select>
+
+    <div id="otherReason" hidden>
+
+      <label for="otherReasonText">
+        Tell us a little more.
+      </label>
+
+      <textarea id="otherReasonText"
+        placeholder="Be honest…"></textarea>
+
+    </div>
+
+  </div>
+
+  <label for="extra">
+    Your extra selling point ♡
+  </label>
+
+  <textarea id="extra"
+    placeholder="Anything else you'd like us to know about you? Your personality, interests, ambitions or something that makes you, you."></textarea>
+
+  <p class="error" id="aboutError" role="alert"></p>
+
+  <div class="buttons">
+    <button class="back" onclick="go(0)">Back</button>
+    <button class="next" onclick="checkAbout()">Continue</button>
+  </div>
+
+</section>
+
+<!-- YOUR PREFERENCES -->
+
+<section class="step">
+
+  <h2>Your type.</h2>
+
+  <label>Preferred age range</label>
+
+  <div class="two-columns">
+    <input id="ageFrom" type="number" min="18" placeholder="From">
+    <input id="ageTo" type="number" min="18" placeholder="To">
+  </div>
+
+  <label for="educationPreference">
+    Preferred education level
+  </label>
+
+  <select id="educationPreference">
+    <option value="">Select</option>
+    <option>Primary school or above</option>
+    <option>Secondary school or above</option>
+    <option>Pre-university or above</option>
+    <option>Certificate / Vocational qualification or above</option>
+    <option>Diploma or above</option>
+    <option>Bachelor's degree or above</option>
+    <option>Master's degree or above</option>
+    <option>PhD</option>
+    <option>No preference</option>
+  </select>
+
+  <label for="religionPreference">
+    Preferred religion
+  </label>
+
+  <select id="religionPreference">
+    <option value="">Select</option>
+    <option>Islam</option>
+    <option>Christianity</option>
+    <option>Buddhism</option>
+    <option>Hinduism</option>
+    <option>Sikhism</option>
+    <option>Taoism</option>
+    <option>Other</option>
+    <option>No religion</option>
+    <option>No preference</option>
+  </select>
+
+  <label for="dealbreakers">
+    Deal-breakers & additional preferences
+  </label>
+
+  <p class="small">
+    Be as specific as you like.
+    Tell us what matters to you,
+    what you're attracted to,
+    and what you know wouldn't work for you.
+  </p>
+
+  <textarea id="dealbreakers"
+    style="min-height:190px"
+    placeholder="Appearance, personality, lifestyle, values, occupation, height, location, or anything else…"></textarea>
+
+  <p class="error" id="preferenceError" role="alert"></p>
+
+  <div class="buttons">
+    <button class="back" onclick="go(1)">Back</button>
+    <button class="next" onclick="checkPreferences()">Continue</button>
+  </div>
+
+</section>
+
+<!-- PHOTO AND CONTACT -->
+
+<section class="step">
+
+  <h2>The final details.</h2>
+
+  <h3>Photographs</h3>
+
+  <p>
+    Please provide at least three recent photographs
+    that represent you.
+  </p>
+
+  <p class="small">
+    For this preview, use sample images only.
+    Your photos will not be uploaded or saved.
+  </p>
+
+  <div class="photo-grid" id="photoGrid"></div>
+
+  <p class="small" id="photoCount">
+    0 / 3 minimum
+  </p>
+
+  <input type="file"
+    id="photos"
+    accept="image/*"
+    multiple
+    hidden
+    onchange="addPhotos(event)">
+
+  <button class="add"
+    onclick="document.getElementById('photos').click()">
+    + Add test photographs
+  </button>
+
+  <button class="add" onclick="samplePhotos()">
+    Use 3 sample images for preview
+  </button>
+
+  <p class="small">Tap a photograph to remove it.</p>
+
+  <label for="social">
+    Instagram / other social media (optional)
+  </label>
+
+  <input id="social"
+    placeholder="@example or profile link">
+
+  <label for="linkedin">LinkedIn (optional)</label>
+
+  <input id="linkedin"
+    placeholder="LinkedIn profile link">
+
+  <h3>Contact details</h3>
+
+  <p class="small">
+    Provide at least one way for Cupid to contact you.
+  </p>
+
+  <label for="phone">Phone number</label>
+
+  <input id="phone"
+    type="tel"
+    placeholder="+60...">
+
+  <label for="email">Email address</label>
+
+  <input id="email"
+    type="email"
+    placeholder="example@example.com">
+
+  <p id="error" class="error" role="alert"></p>
+
+  <div class="buttons">
+    <button class="back" onclick="go(2)">Back</button>
+    <button class="next" onclick="finish()">
+      Finish preview
+    </button>
+  </div>
+
+</section>
+
+<!-- COMPLETION -->
+
+<section class="step">
+
+  <h1>Here's to good timing.</h1>
+
+  <p>
+    You've completed the application preview.
+    No information has been submitted or saved.
+  </p>
+
+  <div class="buttons">
+    <button class="next"
+      onclick="window.location.href='index.html'">
+      Back to About Time.
+    </button>
+  </div>
+
+</section>
+
+</div>
 
 </div>
 
 <script>
+
 const messages = [
+
   "They say, ‘you’ll find your person when the time is right’. Well, it’s about time.",
+
   "Here’s your ‘CV’ part.",
+
   "Now, let's talk about your type. Don't worry, no judgement here!",
+
   "Almost done! Just a couple more details.",
+
   "And we're done! ♡ We’ve got your application. Leave the rest to us!"
+
 ];
 
 function go(number) {
-  document.querySelectorAll('.step').forEach((step, i) => {
-    step.classList.toggle('active', i === number);
+
+  document.querySelectorAll('.step').forEach((step,i) => {
+    step.classList.toggle('active',i === number);
   });
 
-  document.querySelectorAll('.progress span').forEach((bar, i) => {
-    bar.classList.toggle('active', i <= number);
+  document.querySelectorAll('.progress span').forEach((bar,i) => {
+    bar.classList.toggle('active',i <= number);
   });
 
   document.getElementById('message').textContent = messages[number];
 
-  window.scrollTo(0, 0);
+  window.scrollTo(0,0);
 }
 
+function addQualification() {
+
+  const item = document.createElement('div');
+
+  item.className = 'subcard';
+
+  item.innerHTML = `
+
+    <label>
+      University / institution name
+      <input placeholder="Name of institution">
+    </label>
+
+    <label>
+      Degree / qualification
+      <input placeholder="e.g. BSc Computer Science">
+    </label>
+
+    <button class="remove"
+      onclick="this.parentElement.remove()">
+      Remove qualification
+    </button>
+
+  `;
+
+  document.getElementById('qualifications').appendChild(item);
+}
+
+function updateWork() {
+
+  const employment =
+    document.getElementById('employment').value;
+
+  document.getElementById('employerLabel').textContent =
+    employment === 'Self-employed' ||
+    employment === 'Business owner'
+      ? 'Business name (if applicable)'
+      : 'Employer / organisation';
+
+}
+
+function religionQuestions() {
+
+  const islam =
+    document.getElementById('religion').value === 'Islam';
+
+  document.getElementById('islamQuestions').hidden = !islam;
+
+  if(!islam) {
+
+    document.querySelectorAll('#islamQuestions input[type=radio]')
+      .forEach(input => input.checked = false);
+
+    document.getElementById('practice').value = 3;
+
+    showPractice();
+
+  }
+
+}
+
+function showPractice() {
+
+  document.getElementById('practiceValue').textContent =
+    document.getElementById('practice').value + ' / 5';
+
+}
+
+function showOtherReason() {
+
+  const other =
+    document.getElementById('honestReason').value === 'Other';
+
+  document.getElementById('otherReason').hidden = !other;
+
+}
+
+function checkAbout() {
+
+  const age = Number(document.getElementById('age').value);
+
+  const status =
+    document.getElementById('status').value;
+
+  const error =
+    document.getElementById('aboutError');
+
+  if(!Number.isInteger(age) || age < 18) {
+
+    error.textContent =
+      'Applicants must be aged 18 or above.';
+
+    return;
+
+  }
+
+  if(!['Never married','Divorced','Widowed'].includes(status)) {
+
+    error.textContent =
+      'Please select an eligible marital status.';
+
+    return;
+
+  }
+
+  error.textContent = '';
+
+  go(2);
+
+}
+
+function checkPreferences() {
+
+  const from = document.getElementById('ageFrom').value;
+
+  const to = document.getElementById('ageTo').value;
+
+  const error =
+    document.getElementById('preferenceError');
+
+  if(
+    (from && Number(from) < 18) ||
+    (to && Number(to) < 18) ||
+    (from && to && Number(from) > Number(to))
+  ) {
+
+    error.textContent =
+      'Please enter a valid age range starting at 18 or above.';
+
+    return;
+
+  }
+
+  error.textContent = '';
+
+  go(3);
+
+}
+
+let photoList = [];
+
+function addPhotos(event) {
+
+  Array.from(event.target.files).forEach(file => {
+
+    if(file.type.startsWith('image/')) {
+
+      photoList.push({
+        url: URL.createObjectURL(file),
+        local: true
+      });
+
+    }
+
+  });
+
+  event.target.value = '';
+
+  renderPhotos();
+
+}
+
+function samplePhotos() {
+
+  photoList.forEach(photo => {
+
+    if(photo.local) URL.revokeObjectURL(photo.url);
+
+  });
+
+  photoList = [
+    {url:'hero.webp',local:false},
+    {url:'hero.webp',local:false},
+    {url:'hero.webp',local:false}
+  ];
+
+  renderPhotos();
+
+}
+
+function removePhoto(index) {
+
+  const photo = photoList[index];
+
+  if(photo.local) URL.revokeObjectURL(photo.url);
+
+  photoList.splice(index,1);
+
+  renderPhotos();
+
+}
+
+function renderPhotos() {
+
+  const grid =
+    document.getElementById('photoGrid');
+
+  grid.innerHTML = '';
+
+  photoList.forEach((photo,index) => {
+
+    const button =
+      document.createElement('button');
+
+    button.className = 'photo';
+
+    button.setAttribute(
+      'aria-label',
+      'Remove photograph ' + (index+1)
+    );
+
+    const img =
+      document.createElement('img');
+
+    img.src = photo.url;
+
+    img.alt = 'Test photograph';
+
+    button.appendChild(img);
+
+    button.onclick = () => removePhoto(index);
+
+    grid.appendChild(button);
+
+  });
+
+  for(let i=photoList.length;i<3;i++) {
+
+    const button =
+      document.createElement('button');
+
+    button.className = 'photo';
+
+    button.innerHTML = '<span>+</span>';
+
+    button.setAttribute('aria-label','Add test photo');
+
+    button.onclick = () =>
+      document.getElementById('photos').click();
+
+    grid.appendChild(button);
+
+  }
+
+  document.getElementById('photoCount').textContent =
+    photoList.length + ' / 3 minimum';
+
+}
+
+function finish() {
+
+  const error =
+    document.getElementById('error');
+
+  if(photoList.length < 3) {
+
+    error.textContent =
+      'Please add at least three sample photographs.';
+
+    return;
+
+  }
+
+  const email =
+    document.getElementById('email').value.trim();
+
+  const phone =
+    document.getElementById('phone').value.trim();
+
+  if(!email && !phone) {
+
+    error.textContent =
+      'Please enter a fictional email address or phone number.';
+
+    return;
+
+  }
+
+  if(email && !document.getElementById('email').checkValidity()) {
+
+    error.textContent =
+      'Please enter a valid fictional email address.';
+
+    return;
+
+  }
+
+  error.textContent = '';
+
+  go(4);
+
+}
+
+addQualification();
+
+renderPhotos();
+
 go(0);
+
 </script>
 
 </body>

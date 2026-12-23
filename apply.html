@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply — About Time.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'DM Sans', sans-serif;
+  color: #263c60;
+  background: linear-gradient(
+    145deg,
+    #c5e4f8,
+    #f3d9ec,
+    #e0dcfa
+  );
+}
+
+.app {
+  max-width: 500px;
+  min-height: 100svh;
+  margin: auto;
+  padding: 24px;
+  background:
+    radial-gradient(at 10% 10%, #fff2c6, transparent 35%),
+    radial-gradient(at 95% 40%, #f5cce4, transparent 40%),
+    linear-gradient(145deg, #d5e9fa, #ece1fa);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 25px;
+}
+
+.logo {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-style: italic;
+  font-size: 28px;
+}
+
+.home {
+  font-size: 13px;
+  color: #263c60;
+  text-decoration: none;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 25px;
+}
+
+.progress span {
+  flex: 1;
+  height: 4px;
+  border-radius: 10px;
+  background: #ffffff90;
+}
+
+.progress .active {
+  background: #758dbb;
+}
+
+.companion {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 22px;
+}
+
+.muse {
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background:
+    url('DFA21872-0AFB-4A83-914F-5A1B6993EC22.png')
+    center / cover;
+  border: 2px solid white;
+  box-shadow: 0 8px 25px #7289b540;
+  animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.message {
+  padding: 16px;
+  background: #ffffff99;
+  backdrop-filter: blur(15px);
+  border: 1px solid white;
+  border-radius: 20px 20px 20px 5px;
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.card {
+  background: #ffffffa6;
+  border: 1px solid white;
+  border-radius: 28px;
+  padding: 22px;
+  box-shadow: 0 12px 35px #8490bd20;
+  backdrop-filter: blur(20px);
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: appear .35s ease;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h1,
+h2 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 38px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dce0ec;
+  border-radius: 14px;
+  padding: 14px;
+  background: #ffffffc9;
+  color: #263c60;
+  font: inherit;
+  font-size: 16px;
+}
+
+textarea {
+  min-height: 95px;
+  resize: vertical;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 40px;
+  padding: 15px 20px;
+  border: 1px solid white;
+  min-height: 48px;
+  color: #263c60;
+}
+
+.next {
+  flex: 1;
+  font-weight: 700;
+  background: linear-gradient(
+    110deg,
+    #c4def6,
+    #f5cce5,
+    #dbd2f6
+  );
+  box-shadow: 0 7px 18px #8791b829;
+}
+
+.back {
+  background: #ffffff80;
+}
+
+.preview {
+  font-size: 12px;
+  color: #4c6180;
+  text-align: center;
+  padding: 10px 0 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+    <div class="logo">About Time.</div>
+    <a href="index.html" class="home">Home</a>
+  </header>
+
+  <div class="preview">
+    Application preview · Please use fictional details only.
+  </div>
+
+  <div class="progress" id="progress">
+    <span class="active"></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="companion">
+    <div class="muse"></div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="card">
+
+    <section class="step active">
+
+      <h1>Let's begin.</h1>
+
+      <p>
+        A private introduction experience
+        for people ready for marriage.
+      </p>
+
+      <p>
+        No swiping. No public profiles.
+        Just a little help from Cupid.
+      </p>
+
+      <div class="buttons">
+        <button class="next" onclick="go(1)">
+          Let's do this ♡
+        </button>
+      </div>
+
+    </section>
+
+    <section class="step">
+
+      <h2>About you.</h2>
+
+      <label>Full name</label>
+      <input placeholder="Your name">
+
+      <label>Age</label>
+      <input type="number" min="18"
+        placeholder="18 or above">
+
+      <label>Gender</label>
+      <select>
+        <option value="">Select</option>
+        <option>Woman</option>
+        <option>Man</option>
+        <option>Another identity</option>
+        <option>Prefer not to say</option>
+      </select>
+
+      <label>Current location</label>
+      <input placeholder="City and country">
+
+      <label>Nationality</label>
+      <input placeholder="Your nationality">
+
+      <label>Highest education</label>
+      <select>
+        <option value="">Select</option>
+        <option>Secondary education</option>
+        <option>Diploma</option>
+        <option>Bachelor's degree</option>
+        <option>Master's degree</option>
+        <option>Doctorate</option>
+        <option>Professional qualification</option>
+        <option>Other</option>
+      </select>
+
+      <label>Occupation</label>
+      <input placeholder="What do you do?">
+
+      <label>Religion (optional)</label>
+      <input placeholder="Your religion or beliefs">
+
+      <label>Religious practice (optional)</label>
+      <textarea placeholder="Anything you wish to share about your practice"></textarea>
+
+      <label>About yourself</label>
+      <textarea placeholder="A little about your personality, lifestyle and interests"></textarea>
+
+      <div class="buttons">
+        <button class="back" onclick="go(0)">Back</button>
+        <button class="next" onclick="go(2)">Continue</button>
+      </div>
+
+    </section>
+
+    <section class="step">
+
+      <h2>Your type.</h2>
+
+      <label>Preferred age range</label>
+      <input placeholder="e.g. 28–35">
+
+      <label>Preferred gender</label>
+      <select>
+        <option value="">Select</option>
+        <option>Woman</option>
+        <option>Man</option>
+        <option>Another identity</option>
+        <option>No preference</option>
+      </select>
+
+      <label>Location preferences</label>
+      <input placeholder="Malaysia, overseas, anywhere...">
+
+      <label>Education and occupation</label>
+      <textarea placeholder="Your preferences"></textarea>
+
+      <label>Religion and lifestyle</label>
+      <textarea placeholder="What matters to you?"></textarea>
+
+      <label>Physical attraction</label>
+      <textarea placeholder="Describe what you're generally attracted to"></textarea>
+
+      <label>Personality and values</label>
+      <textarea placeholder="Your ideal partner"></textarea>
+
+      <label>Deal-breakers</label>
+      <textarea placeholder="Anything important to you"></textarea>
+
+      <label>Marriage timeline</label>
+      <input placeholder="When do you hope to get married?">
+
+      <div class="buttons">
+        <button class="back" onclick="go(1)">Back</button>
+        <button class="next" onclick="go(3)">Continue</button>
+      </div>
+
+    </section>
+
+    <section class="step">
+
+      <h2>The final details.</h2>
+
+      <label>Photograph</label>
+
+      <p>
+        Photo uploads will be available once
+        private storage is ready.
+      </p>
+
+      <label>Instagram (optional)</label>
+      <input placeholder="@example">
+
+      <label>Email address</label>
+      <input type="email" placeholder="example@example.com">
+
+      <label>Phone number (optional)</label>
+      <input type="tel" placeholder="Example number">
+
+      <div class="buttons">
+        <button class="back" onclick="go(2)">Back</button>
+        <button class="next" onclick="go(4)">
+          Finish preview
+        </button>
+      </div>
+
+    </section>
+
+    <section class="step">
+
+      <h1>Here's to good timing.</h1>
+
+      <p>
+        You've completed the application preview.
+        No information has been submitted or saved.
+      </p>
+
+      <div class="buttons">
+        <button class="next"
+          onclick="window.location.href='index.html'">
+          Back to About Time.
+        </button>
+      </div>
+
+    </section>
+
+  </div>
+
+</div>
+
+<script>
+const messages = [
+  "They say, ‘you’ll find your person when the time is right’. Well, it’s about time.",
+  "Here’s your ‘CV’ part.",
+  "Now, let's talk about your type. Don't worry, no judgement here!",
+  "Almost done! Just a couple more details.",
+  "And we're done! ♡ We’ve got your application. Leave the rest to us!"
+];
+
+function go(number) {
+  document.querySelectorAll('.step').forEach((step, i) => {
+    step.classList.toggle('active', i === number);
+  });
+
+  document.querySelectorAll('.progress span').forEach((bar, i) => {
+    bar.classList.toggle('active', i <= number);
+  });
+
+  document.getElementById('message').textContent = messages[number];
+
+  window.scrollTo(0, 0);
+}
+
+go(0);
+</script>
+
+</body>
+</html>

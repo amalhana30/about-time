@@ -1158,6 +1158,241 @@ renderPhotos();
 go(0);
 
 </script>
+<style>
 
+/* ABOUT TIME — PEARLESCENT EDITION */
+
+body {
+  background: #d6d0e9;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      120deg,
+      transparent 20%,
+      #ffffff55 35%,
+      transparent 50%
+    ),
+    radial-gradient(
+      ellipse at 12% 8%,
+      #e6edff 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 85% 40%,
+      #efd0e8 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 20% 85%,
+      #c5d9f4 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      145deg,
+      #c5bad9,
+      #e8def1,
+      #b9c6e5
+    );
+}
+
+.app {
+  position: relative;
+  background: transparent;
+}
+
+.card {
+  background: linear-gradient(
+    145deg,
+    #ffffffb8,
+    #f5effa91
+  );
+  border: 1px solid #ffffffdd;
+  border-radius: 28px;
+  box-shadow:
+    0 15px 40px #7c70a724,
+    inset 0 1px 2px #ffffff;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.message {
+  background: linear-gradient(
+    135deg,
+    #ffffffbd,
+    #ede4f5b0
+  );
+  border: 1px solid #ffffff;
+  border-radius: 22px 22px 22px 6px;
+  box-shadow:
+    0 8px 24px #8b7cb41b,
+    inset 0 1px 2px white;
+  flex: 1;
+  min-width: 0;
+}
+
+.companion {
+  gap: 12px;
+  min-height: 122px;
+  margin-bottom: 26px;
+}
+
+/* MOCHI & PIXIE */
+
+.muse {
+  position: relative;
+  width: clamp(88px, 25vw, 125px);
+  height: 122px;
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  animation: none;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.muse img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(
+    0 10px 8px #8871aa35
+  );
+  animation: cupidFloat 4s ease-in-out infinite;
+}
+
+@keyframes cupidFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(2deg);
+  }
+}
+
+.muse[data-cupid="pixie"] .mochi,
+.muse[data-cupid="mochi"] .pixie {
+  display: none;
+}
+
+.muse[data-cupid="both"] .mochi {
+  width: 76%;
+  height: 80%;
+  left: -6%;
+  bottom: 0;
+  z-index: 2;
+}
+
+.muse[data-cupid="both"] .pixie {
+  width: 85%;
+  height: 80%;
+  right: -8%;
+  top: -12%;
+  animation-delay: -2s;
+}
+
+/* FROSTED APPLICATION FIELDS */
+
+input, select, textarea {
+  background: #ffffffa8;
+  border: 1px solid #ffffffed;
+  box-shadow: inset 0 2px 5px #9886b50b;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #a79acb;
+  outline-offset: 2px;
+}
+
+.subcard {
+  background: #e9e4f5a6;
+  border-color: #ffffffc9;
+}
+
+.honest {
+  background: linear-gradient(
+    145deg,
+    #efd9ec,
+    #dce0f5,
+    #e7d9f1
+  );
+}
+
+.next {
+  background: linear-gradient(
+    115deg,
+    #c6d9f6,
+    #e6c8e9,
+    #d1c6ee
+  );
+  box-shadow:
+    0 8px 20px #8b79ad30,
+    inset 0 2px 3px #ffffff99;
+}
+
+.progress .active {
+  background: linear-gradient(
+    90deg,
+    #91a9d5,
+    #c59acb
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .muse img {
+    animation: none;
+  }
+}
+
+</style>
+
+<script>
+
+(function () {
+
+  const cupid = document.querySelector(".muse");
+
+  cupid.innerHTML = `
+    <img
+      class="mochi"
+      src="mochi.webp"
+      alt=""
+    >
+    <img
+      class="pixie"
+      src="pixie.webp"
+      alt=""
+    >
+  `;
+
+  const companions = [
+    "pixie",
+    "mochi",
+    "mochi",
+    "pixie",
+    "both"
+  ];
+
+  const originalGo = window.go;
+
+  window.go = function(number) {
+    originalGo(number);
+    cupid.dataset.cupid = companions[number];
+  };
+
+  cupid.dataset.cupid = companions[0];
+
+})();
+
+</script>
 </body>
 </html>

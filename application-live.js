@@ -531,3 +531,300 @@
   }
   initialise();
 })();
+// About Time — final welcome and shareable note.
+(()=>{
+  const steps=document.querySelectorAll(".card .step");
+  if(steps.length!==5)return;
+  const welcome=steps[0],complete=steps[4];
+  const make=(tag,cls,text)=>{
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text)el.textContent=text;
+    return el;
+  };
+
+  const title=welcome.querySelector("h1");
+  if(title)title.textContent="Hey there.";
+  const paragraphs=[...welcome.querySelectorAll(":scope > p")];
+  const intro=paragraphs.find(p=>p.textContent.includes("A private introduction experience"));
+  const pitch=paragraphs.find(p=>p.textContent.includes("No swiping."));
+  const age=paragraphs.find(p=>p.classList.contains("small")&&p.textContent.includes("For adults aged 18 and above"));
+  if(intro&&pitch){
+    intro.textContent="Looking for a life partner but just can’t bring yourself to use dating apps? We got you.";
+    const brand=make("p","at-brand-line");
+    brand.append("This is ",make("strong","","About Time."));
+    intro.after(brand);
+    pitch.textContent="Think LinkedIn, but for finding your person. No swiping. No public profiles. Just a little help from Cupid.";
+    pitch.after(
+      make("p","at-long-shot","A long shot, perhaps. But worth a shot."),
+      make("p","at-whisper","And no one has to know.")
+    );
+  }
+  if(age)age.textContent="For ages 18 and above only.";
+
+  const css=make("style");
+  css.textContent=`
+    .at-brand-line{margin-bottom:5px}
+    .at-brand-line+p{margin-top:5px}
+    .at-long-shot{margin-bottom:4px}
+    .at-whisper{font-family:Georgia,serif;font-size:13px;font-style:normal;color:#676681;margin:4px 0 18px}
+    .at-love-note{margin:22px 0 12px;padding:20px 18px 18px;text-align:center;border:1px solid white;border-radius:23px;background:linear-gradient(155deg,#f6f7ff,#f4e8f4);box-shadow:0 8px 24px #8b7cb419}
+    .at-note-mascots{display:flex;align-items:center;justify-content:center;min-height:94px;margin:0 auto 4px;max-width:240px}
+    .at-note-mascots img{width:50%;height:auto;object-fit:contain;filter:drop-shadow(0 6px 5px #8871aa25)}
+    .at-note-mascots img:first-child{transform:translateY(7px)}
+    .at-note-mascots img:last-child{transform:translateY(-7px)}
+    .at-love-note h2{font-family:Georgia,serif;font-size:23px;font-style:normal;line-height:1.3;margin:8px 0 15px}
+    .at-love-note p{font-family:Georgia,serif;font-size:15px;line-height:1.65;margin:12px 0}
+    .at-love-note .at-note-last{font-size:14px;color:#55536c;margin:10px 0 14px}
+    .at-love-note .at-note-signature{font-size:13px;text-align:right;color:#676681;margin:16px 4px 0}
+    .at-share-tools{display:grid;gap:8px;margin:16px 0 6px}
+    .at-share-tools button{width:100%;font-size:14px}
+    .at-share-secondary{display:flex;gap:8px;flex-wrap:wrap}
+    .at-share-secondary button{flex:1;min-width:120px}
+    .at-share-status{font-size:13px;margin:4px 0;color:#526782}
+    .at-share-status:empty{display:none}
+    .at-share-help{font-size:12px;line-height:1.5;color:#526782;margin:2px 0}
+  `;
+  document.head.appendChild(css);
+
+  const STORY_URL="https://about-time-49m.pages.dev/";
+  const NOTE=Object.freeze({
+    heading:"Oh, and one more thing.",
+    lead:"There’s nothing wrong with you.",
+    body:"You’re not lacking, and you’re no less worthy of love just because you haven’t met your person yet.",
+    time:"Some things just take a little longer.",
+    chin:"So chin up, love.",
+    last:"Perhaps it’s about time they found you, too.",
+    signature:"With love, Timekeeper"
+  });
+
+  function noteMascot(src,alt){
+    const img=make("img");
+    img.alt=alt;img.src=src;
+    return img;
+  }
+
+  function loadStoryImage(src){
+    return new Promise((resolve,reject)=>{
+      const im=new Image();
+      im.onload=()=>resolve(im);
+      im.onerror=reject;
+      im.src=src;
+    });
+  }
+
+  async function createStoryFile(){
+    const [mochi,pixie]=await Promise.all([
+      loadStoryImage("/mochi.webp"),
+      loadStoryImage("/pixie.webp")
+    ]);
+    const canvas=document.createElement("canvas");
+    canvas.width=1080;
+    canvas.height=1920;
+    const g=canvas.getContext("2d");
+    if(!g)throw Error("story_canvas_unavailable");
+
+    const base=g.createLinearGradient(0,0,1080,1920);
+    base.addColorStop(0,"#d5e6fc");
+    base.addColorStop(.55,"#e8dcf4");
+    base.addColorStop(1,"#f3ddeb");
+    g.fillStyle=base;
+    g.fillRect(0,0,1080,1920);
+
+    for(const [x,y,r,c] of [[50,140,600,"#fff6dc"],[1000,560,610,"#f5cce5"],[20,1750,540,"#c1e8f3"]]){
+      const glow=g.createRadialGradient(x,y,0,x,y,r);
+      glow.addColorStop(0,c);
+      glow.addColorStop(1,"#ffffff00");
+      g.fillStyle=glow;
+      g.fillRect(0,0,1080,1920);
+    }
+    g.strokeStyle="#ffffffaf";
+    g.lineWidth=3;
+    g.beginPath();
+    g.moveTo(-120,290);
+    g.bezierCurveTo(150,190,810,170,1200,-80);
+    g.stroke();
+    g.beginPath();
+    g.moveTo(-150,2000);
+    g.bezierCurveTo(250,1805,810,1910,1200,1600);
+    g.stroke();
+
+    g.fillStyle="#ffffffb0";
+    g.strokeStyle="#fff";
+    const x0=72,y0=278,w=936,h=1230,r=52;
+    g.beginPath();
+    g.moveTo(x0+r,y0);
+    g.arcTo(x0+w,y0,x0+w,y0+h,r);
+    g.arcTo(x0+w,y0+h,x0,y0+h,r);
+    g.arcTo(x0,y0+h,x0,y0,r);
+    g.arcTo(x0,y0,x0+w,y0,r);
+    g.closePath();
+    g.fill();g.stroke();
+
+    g.textAlign="center";
+    g.textBaseline="alphabetic";
+    g.fillStyle="#263c60";
+    g.font="italic 52px Georgia, serif";
+    g.fillText("About Time.",540,354);
+    g.fillStyle="#565c78";
+    g.font="25px Arial, sans-serif";
+    g.fillText("The Single Logbook",540,396);
+
+    const drawMascot=(im,x,y,w)=>
+      g.drawImage(im,x,y,w,w*im.naturalHeight/im.naturalWidth);
+    drawMascot(mochi,210,452,315);
+    drawMascot(pixie,520,418,350);
+
+    g.fillStyle="#263c60";
+    g.font="italic 48px Georgia, serif";
+    g.fillText(NOTE.heading,540,745);
+
+    const parts=[
+      [NOTE.lead,"bold 45px Georgia, serif",0,54],
+      [NOTE.body,"40px Georgia, serif",25,55],
+      [NOTE.time,"40px Georgia, serif",23,55],
+      [NOTE.chin,"40px Georgia, serif",20,55],
+      [NOTE.last,"italic 39px Georgia, serif",10,51]
+    ];
+
+    function layout(scale,draw){
+      let y=830;
+      for(const [value,font,gap,height] of parts){
+        y+=gap*scale;
+        g.font=font.replace(/(\d+)px/,(_,n)=>Math.round(Number(n)*scale)+"px");
+        g.fillStyle=value===NOTE.last?"#595570":"#263c60";
+        let line="";
+        const rows=[];
+        for(const word of value.split(" ")){
+          const next=line?line+" "+word:word;
+          if(line&&g.measureText(next).width>790){
+            rows.push(line);line=word;
+          }else line=next;
+        }
+        if(line)rows.push(line);
+        for(const row of rows){
+          if(draw)g.fillText(row,540,y);
+          y+=height*scale;
+        }
+      }
+      return y;
+    }
+    let scale=1;
+    while(layout(scale,false)>1325&&scale>.72)scale-=.04;
+    layout(scale,true);
+    g.fillStyle="#595570";
+    g.font="30px Georgia, serif";
+    g.textAlign="right";
+    g.fillText(NOTE.signature,918,1370);
+    g.textAlign="center";
+    g.fillStyle="#435474";
+    g.font="28px Arial, sans-serif";
+    g.fillText(new URL(STORY_URL).hostname,540,1459);
+
+    const blob=await new Promise((resolve,reject)=>
+      canvas.toBlob(b=>b?resolve(b):reject(Error("story_export_failed")),"image/png")
+    );
+    return new File([blob],"about-time-a-little-note.png",{type:"image/png"});
+  }
+
+  function addLoveNote(){
+    if(complete.querySelector(".at-love-note"))return;
+    const note=make("article","at-love-note");
+    note.setAttribute("aria-label","A little note from Mochi and Pixie");
+    const friends=make("div","at-note-mascots");
+    friends.append(
+      noteMascot("/mochi.webp","Mochi"),
+      noteMascot("/pixie.webp","Pixie")
+    );
+    const lead=make("p");
+    lead.append(make("strong","",NOTE.lead));
+    note.append(
+      friends,
+      make("h2","",NOTE.heading),
+      lead,
+      make("p","",NOTE.body),
+      make("p","",NOTE.time),
+      make("p","",NOTE.chin),
+      make("p","at-note-last",NOTE.last),
+      make("p","at-note-signature",NOTE.signature)
+    );
+
+    const actions=make("div","at-share-tools");
+    const share=make("button","next","Share to Instagram Story");
+    const save=make("button","back","Save story image");
+    const copy=make("button","back","Copy website link");
+    for(const button of [share,save,copy])button.type="button";
+    share.disabled=save.disabled=true;
+
+    const secondary=make("div","at-share-secondary");
+    secondary.append(save,copy);
+    const status=make("p","at-share-status","Preparing your shareable note…");
+    status.setAttribute("role","status");
+    const help=make("p","at-share-help","Only this little note is shared. Add the website using Instagram’s Link sticker for a clickable link.");
+    const website=make("a","at-link",new URL(STORY_URL).hostname);
+    website.href=STORY_URL;
+    help.append(document.createTextNode(" "),website);
+    actions.append(share,secondary,status,help);
+    const before=complete.querySelector(".buttons");
+    complete.insertBefore(note,before);
+    complete.insertBefore(actions,before);
+
+    let file=null,downloadUrl="";
+    function canShareFile(){
+      try{
+        return !!(file&&navigator.share&&navigator.canShare&&navigator.canShare({files:[file]}));
+      }catch{return false;}
+    }
+    function savePicture(){
+      if(!file||!downloadUrl)return;
+      const a=make("a");
+      a.href=downloadUrl;
+      a.download=file.name;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      status.textContent="Open Instagram Stories, select the saved image and add the website with a Link sticker.";
+    }
+    save.onclick=savePicture;
+    share.onclick=async()=>{
+      if(!file)return;
+      if(!canShareFile()){savePicture();return;}
+      try{
+        await navigator.share({files:[file]});
+        status.textContent="For a clickable website link, use Instagram’s Link sticker.";
+      }catch(err){
+        if(err.name!=="AbortError")status.textContent="Unable to open sharing. Use Save story image instead.";
+      }
+    };
+    copy.onclick=async()=>{
+      try{
+        await navigator.clipboard.writeText(STORY_URL);
+        status.textContent="Link copied. Paste it into Instagram’s Link sticker.";
+      }catch{
+        status.textContent="Copy this link manually: "+STORY_URL;
+      }
+    };
+    createStoryFile().then(result=>{
+      file=result;
+      downloadUrl=URL.createObjectURL(file);
+      share.disabled=save.disabled=false;
+      status.textContent="";
+    }).catch(()=>{
+      status.textContent="The story image couldn’t be prepared. You can still copy the website link.";
+    });
+  }
+
+  const showNote=()=>{
+    if(complete.classList.contains("active")&&complete.querySelector(":scope > .at-reference")){
+      addLoveNote();
+      observer.disconnect();
+    }
+  };
+  const observer=new MutationObserver(showNote);
+  observer.observe(complete,{
+    attributes:true,
+    attributeFilter:["class"],
+    childList:true
+  });
+  showNote();
+})();

@@ -828,3 +828,18 @@
   });
   showNote();
 })();
+(() => {
+  const last = document.querySelectorAll(".card .step")[4];
+  if (!last) return;
+
+  const tidy = () => {
+    if (!last.querySelector(":scope > .at-love-note")) return;
+    last.querySelectorAll(":scope > h1, :scope > p")
+      .forEach(el => { el.hidden = true; });
+    watch.disconnect();
+  };
+
+  const watch = new MutationObserver(tidy);
+  watch.observe(last, {childList: true});
+  tidy();
+})();

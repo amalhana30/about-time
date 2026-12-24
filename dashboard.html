@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d9e5fa">
+<title>My Logbook — About Time.</title>
+<link rel="preload" href="match-back.webp" as="image">
+<link rel="preload" href="match-front.webp" as="image">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:#172651;
+  --muted:#495878;
+  --serif:"Bodoni Moda",Georgia,serif;
+  --body:"DM Sans",system-ui,sans-serif;
+  --glass:rgba(255,255,255,.52);
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:#d6dff5}
+body{margin:0;font-family:var(--body);color:var(--ink);min-height:100svh;background:
+ radial-gradient(ellipse at 7% 9%,#fff8e6 0%,transparent 34%),
+ radial-gradient(ellipse at 95% 40%,#f2d7ef 0%,transparent 48%),
+ radial-gradient(ellipse at 0% 80%,#d5f6f1 0%,transparent 42%),
+ linear-gradient(155deg,#b9d6f7,#dce4fa 42%,#e6d9f4 85%);background-attachment:fixed}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid #5262a7;outline-offset:3px}
+.app{position:relative;max-width:520px;margin:0 auto;min-height:100svh;padding:20px 20px 112px;isolation:isolate}
+.app::before,.app::after{content:"";pointer-events:none;position:fixed;z-index:-1;width:730px;height:240px;border:2px solid #ffffff89;border-radius:50%;box-shadow:0 0 8px #fff8,inset 0 0 12px #fff3;transform:rotate(-26deg)}
+.app::before{top:-112px;left:calc(50% - 450px)}
+.app::after{bottom:-100px;left:calc(50% - 230px)}
+header{text-align:center;margin:0 auto 16px}
+.brand{font-family:var(--serif);font-weight:500;font-style:italic;font-size:clamp(30px,8vw,38px);line-height:1.1;letter-spacing:-1px;text-decoration:none;color:var(--ink)}
+.subtitle{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;margin:6px 0 0}
+.preview{color:var(--muted);font-size:11px;text-align:center;margin:14px 0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.17}
+h1{font-size:clamp(28px,8vw,38px);margin:0 0 13px;text-align:center}
+h2{font-size:25px;margin:0 0 8px}
+h3{font-size:20px;margin:0 0 5px}
+p{font-size:14px;line-height:1.55;margin:5px 0 10px}
+.muted{color:var(--muted);font-size:13px}
+.center{text-align:center}
+[hidden]{display:none!important}
+.companion{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 auto 13px;width:min(100%,330px);min-height:74px}
+.companion img{width:108px;height:83px;object-fit:contain;filter:drop-shadow(0 8px 8px #7d6ca630);animation:float 4.5s ease-in-out infinite}
+.speech{font-family:Georgia,serif;font-style:italic;text-align:center;font-size:16px;line-height:1.4;padding:13px 17px;border:1px solid #fff;border-radius:22px 22px 22px 5px;background:var(--glass);box-shadow:inset 0 1px 3px #fff,0 5px 15px #6c76a91b}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.glass{border:1px solid #fffffff0;background:linear-gradient(145deg,#ffffffa6,#f6effb78);border-radius:22px;box-shadow:inset 0 1px 3px #fff,0 10px 24px #7483aa18}
+.card-back{display:block;width:min(55%,205px);aspect-ratio:2/3;object-fit:cover;border-radius:20px;box-shadow:0 12px 22px #6374a137;margin:5px auto 18px}
+.match-card{position:relative;width:min(100%,310px);aspect-ratio:2/3;background:#dce1fb url("match-front.webp") center/100% 100% no-repeat;border-radius:26px;margin:14px auto 18px;box-shadow:0 12px 26px #5363a23b;overflow:hidden}
+.match-info{position:absolute;top:15%;left:10%;right:10%;bottom:15%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#16244b}
+.alias{font-family:var(--serif);font-style:italic;font-size:clamp(30px,9vw,39px);margin:0 0 18px;line-height:1.05}
+.card-meta{font-size:14px;line-height:1.65;margin:0;display:grid;gap:7px;width:100%}
+.card-meta span{display:block}
+.detail-link{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:13px;font-weight:600;padding:8px 4px;margin-top:15px}
+.row{display:flex;align-items:center;gap:10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,350px);margin:12px auto}
+.btn{display:inline-flex;justify-content:center;align-items:center;min-height:45px;padding:11px 14px;border-radius:28px;border:1px solid #ffffffed;text-decoration:none;text-align:center;font-weight:600;font-size:13px;color:var(--ink);background:#ffffff75;box-shadow:inset 0 1px 2px #fff,0 6px 15px #6d79a01a}
+.btn.primary{background:linear-gradient(135deg,#c2d4f5,#d9c7ed,#c4c9f2);border-color:#fff;box-shadow:inset 0 2px 3px #ffffff9a,0 6px 17px #7a80b12e}
+.btn.full{width:100%}
+.btn:active{transform:scale(.98)}
+.text-btn{border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;font-size:12px;padding:10px}
+.demo-action{max-width:330px;margin:10px auto 0;text-align:center}
+.demo-action .btn{margin:5px 0}
+.status{max-width:355px;margin:0 auto;text-align:center}
+.status h2{font-size:23px}
+.mutual-card{width:min(64%,195px);aspect-ratio:2/3;margin:8px auto 18px;object-fit:cover;display:block;border-radius:18px;box-shadow:0 12px 20px #6a76a635}
+.mini-match{position:relative;width:min(62%,190px);aspect-ratio:2/3;background:url("match-front.webp") center/100% 100%;border-radius:18px;margin:5px auto 18px;box-shadow:0 10px 25px #6276a635}
+.mini-match .mini-name{position:absolute;top:39%;left:0;width:100%;text-align:center;font-family:var(--serif);font-style:italic;font-size:24px}
+.mini-match .mini-meta{position:absolute;top:54%;left:0;width:100%;font-size:11px;text-align:center}
+.consent{padding:15px 16px;margin:12px 0}
+.consent h3{font-family:var(--body);font-weight:600;font-size:15px}
+.consent p{margin:0 0 10px}
+.consent .btn{width:100%}
+.tag{font-size:11px;color:var(--muted);background:#fff9;border-radius:100px;padding:5px 10px;white-space:nowrap}
+.record{padding:17px;margin:12px 0}
+.record dl,dialog dl{margin:0}
+.record dt,dialog dt{font-size:12px;color:var(--muted);margin-top:12px}
+.record dd,dialog dd{margin:3px 0 0;font-size:15px}
+.rule{height:1px;background:#ffffffb8;margin:12px 0}
+.sample-photo{min-height:100px;background:linear-gradient(135deg,#d6e7f8,#eadcf4);border:1px solid #fff;border-radius:15px;display:grid;place-content:center;text-align:center;color:var(--muted);font-size:12px;padding:12px;margin:10px 0}
+nav{position:fixed;z-index:5;bottom:max(10px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(calc(100% - 28px),492px);display:grid;grid-template-columns:repeat(3,1fr);padding:8px 12px;border:1px solid white;border-radius:24px;background:#eef2fbc7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 7px 24px #6272a02a,inset 0 1px 2px #fff}
+nav button{border:0;background:transparent;min-height:54px;font-size:11px;display:grid;justify-items:center;align-content:center;gap:4px;border-radius:15px;color:#4d5d7b}
+nav button[aria-current="page"]{color:#21335f;background:linear-gradient(135deg,#ffffffb8,#e0d9f7b8);font-weight:700;box-shadow:inset 0 1px 2px #fff}
+.navicon{display:block;font-size:22px;font-family:Georgia,serif;line-height:1}
+.profile-icon{position:relative;width:22px;height:22px}
+.profile-icon::before{content:'';position:absolute;border:1.7px solid currentColor;border-radius:50%;width:8px;height:8px;left:6px;top:0px}
+.profile-icon::after{content:'';position:absolute;border:1.7px solid currentColor;border-bottom:0;border-radius:12px 12px 0 0;width:16px;height:9px;left:2px;bottom:0}
+dialog{width:min(92vw,420px);border:1px solid #fff;border-radius:22px;background:linear-gradient(145deg,#f8f8ff,#e8e1f7);color:var(--ink);padding:22px;box-shadow:0 20px 70px #35446c44}
+dialog::backdrop{background:#17265155;backdrop-filter:blur(6px)}
+.close{display:block;margin-left:auto;border:1px solid #fff;background:#ffffffa8;border-radius:50%;width:38px;height:38px;font-size:22px}
+@media(max-width:360px){.app{padding-inline:15px}.match-card{width:min(100%,280px)}.card-meta{font-size:12px}.match-info{top:15%;bottom:15%}.detail-link{font-size:12px;padding:4px;margin-top:2px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><a class="brand" href="index.html">About Time.</a><p class="subtitle">The Single Logbook</p></header>
+<p class="preview">Interactive preview · fictional members only</p>
+
+<main id="logbook" class="screen">
+<h1>Welcome back, Atlas.</h1>
+<div class="companion"><img src="mochi.webp" alt="" width="108" height="83"><div class="speech">Good things take time.</div></div>
+<img class="card-back" id="homeCard" src="match-back.webp" alt="Closed holographic infinity Match Card">
+<div class="status" aria-live="polite"><h2 id="homeHeading">Cupid is finding your match.</h2><p id="homeMessage" class="muted">We'll let you know when your next introduction is ready.</p></div>
+<div class="demo-action"><button class="btn primary full" id="homeAction">Preview an introduction</button></div>
+</main>
+
+<main id="match" class="screen" hidden>
+<div id="waiting">
+<h1>Your Match Card</h1>
+<img class="card-back" src="match-back.webp" alt="Closed holographic infinity card">
+<div class="status"><h2>No introduction yet.</h2><p class="muted">Cupid is finding your next match.</p></div>
+<div class="demo-action"><button class="btn primary full" id="offerFromMatch">Preview an introduction</button></div>
+</div>
+<div id="offered" hidden>
+<h1>Your Match Card</h1>
+<article class="match-card" aria-label="Anonymous profile, Sage">
+<div class="match-info">
+<h2 class="alias">Sage</h2>
+<div class="card-meta"><span>29 · Kuala Lumpur</span><span>Master's degree</span><span>Consultant</span><span>Marriage-minded</span></div>
+<button class="detail-link" id="details">View details →</button>
+</div>
+</article>
+<div id="decide" class="actions"><button class="btn" id="pass">× &nbsp; Pass</button><button class="btn primary" id="interested">♡ &nbsp; Interested</button></div>
+<div id="pending" class="status" hidden aria-live="polite"><h2>You've said yes.</h2><p class="muted">Waiting for Sage's response. Their photos and contact details remain hidden.</p><div class="demo-action"><p class="muted">Demo controls</p><button class="btn full" id="partnerYes">Simulate a yes</button><button class="btn full" id="partnerPass">Simulate a pass</button></div><button class="text-btn" id="withdraw">Withdraw interest</button></div>
+<p class="center muted">Photos are hidden.</p>
+</div>
+<div id="mutual" hidden>
+<h1>You both said yes.</h1>
+<div class="companion"><img src="pixie.webp" alt="" width="108" height="83"><div class="speech">Your choice, your pace.</div></div>
+<div class="mini-match" aria-label="Sage, 29, Kuala Lumpur"><div class="mini-name">Sage</div><div class="mini-meta">29 · Kuala Lumpur</div></div>
+<section class="glass consent">
+<div class="row"><h3>Photo reveal</h3><span class="tag" id="photoTag">Private</span></div>
+<p class="muted" id="photoDesc">See each other's photographs only if you both agree.</p>
+<button class="btn primary full" id="photoAgree">Agree to reveal</button>
+<button class="btn full" id="photoPartner" hidden>Simulate partner agreeing</button>
+<div id="photoRevealed" hidden class="sample-photo">Photo reveal approved by both<br>No real photograph in this preview.</div>
+</section>
+<section class="glass consent">
+<div class="row"><h3>Contact details</h3><span class="tag" id="contactTag">Private</span></div>
+<p class="muted" id="contactDesc">Sharing contact details requires a separate mutual agreement.</p>
+<button class="btn primary full" id="contactAgree">Agree to share</button>
+<button class="btn full" id="contactPartner" hidden>Simulate partner agreeing</button>
+<div id="contactRevealed" hidden class="sample-photo">Fictional contact<br>sage@example.com</div>
+</section>
+<div class="center"><button class="text-btn" id="endIntro">Close this introduction</button></div>
+</div>
+</main>
+
+<main id="profile" class="screen" hidden>
+<h1>My Profile</h1>
+<section class="glass record">
+<h2>Atlas</h2><p class="muted">Fictional member profile</p>
+<dl><dt>Age</dt><dd>30</dd><dt>Location</dt><dd>Malaysia</dd><dt>Education</dt><dd>Bachelor's degree</dd><dt>Profession</dt><dd>Engineer</dd><dt>Looking for</dt><dd>Marriage</dd></dl>
+<div class="rule"></div>
+<p class="muted">Your real application details, photographs and contact information are not part of this demo.</p>
+</section>
+<button class="btn full" id="reset">Reset dashboard preview</button>
+<a class="btn full" style="margin-top:10px" href="index.html">Return to website</a>
+</main>
+
+<nav aria-label="Member navigation">
+<button data-screen="logbook" aria-current="page"><span class="navicon" aria-hidden="true">▤</span>Logbook</button>
+<button data-screen="match"><span class="navicon" aria-hidden="true">∞</span>Match</button>
+<button data-screen="profile"><span class="navicon profile-icon" aria-hidden="true"></span>Profile</button>
+</nav>
+</div>
+<dialog id="detailDialog" aria-labelledby="detailHeading">
+<button class="close" id="closeDetails" aria-label="Close">×</button>
+<h2 id="detailHeading">Meet Sage.</h2>
+<p class="muted">A fictional anonymous introduction.</p>
+<dl><dt>Age & location</dt><dd>29 · Kuala Lumpur</dd><dt>Education</dt><dd>Master's degree</dd><dt>Profession</dt><dd>Consultant</dd><dt>Interests</dt><dd>Reading, travel and good coffee</dd><dt>Intentions</dt><dd>Ready for a serious relationship leading to marriage.</dd></dl>
+<p class="muted" style="margin-top:18px">Photographs, real name and contact details remain private.</p>
+</dialog>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const state = {phase:"waiting",screen:"logbook",photo:0,contact:0};
+  const screens = ["logbook","match","profile"];
+  function show(name){
+    state.screen=name;
+    screens.forEach(s=>{$(s).hidden=s!==name});
+    document.querySelectorAll("nav button").forEach(b=>{
+      if(b.dataset.screen===name)b.setAttribute("aria-current","page");
+      else b.removeAttribute("aria-current");
+    });
+    render();
+    window.scrollTo(0,0);
+  }
+  function clearCard(){
+    state.phase="waiting";
+    state.photo=0;
+    state.contact=0;
+    show("logbook");
+  }
+  function offer(){state.phase="offered";state.photo=0;state.contact=0;show("match")}
+  function render(){
+    $("waiting").hidden=state.phase!=="waiting";
+    $("offered").hidden=!["offered","pending"].includes(state.phase);
+    $("mutual").hidden=state.phase!=="mutual";
+    $("decide").hidden=state.phase!=="offered";
+    $("pending").hidden=state.phase!=="pending";
+    const home={
+      waiting:["Cupid is finding your match.","We'll let you know when your next introduction is ready.","Preview an introduction"],
+      offered:["A new introduction awaits.","Cupid has selected someone for you.","View your Match Card"],
+      pending:["You've said yes.","Your introduction is awaiting their response.","View match status"],
+      mutual:["You both said yes.","Choose what you'd like to share, at your own pace.","View your introduction"]
+    }[state.phase];
+    $("homeHeading").textContent=home[0];
+    $("homeMessage").textContent=home[1];
+    $("homeAction").textContent=home[2];
+    for(const k of ["photo","contact"]){
+      const v=state[k];
+      $(k+"Agree").hidden=v!==0;
+      $(k+"Partner").hidden=v!==1;
+      $(k+"Revealed").hidden=v!==2;
+      $(k+"Tag").textContent=["Private","Awaiting reply","Mutual agreement"][v];
+    }
+    $("photoDesc").textContent=["See each other's photographs only if you both agree.","You've agreed. Waiting for their separate consent.","Both agreed to the photo reveal."][state.photo];
+    $("contactDesc").textContent=["Sharing contact details requires a separate mutual agreement.","You've agreed. Waiting for their separate consent.","Both agreed to share contact details."][state.contact];
+  }
+  document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.screen)));
+  $("homeAction").onclick=()=>state.phase==="waiting"?offer():show("match");
+  $("offerFromMatch").onclick=offer;
+  $("pass").onclick=clearCard;
+  $("interested").onclick=()=>{if(state.phase==="offered"){state.phase="pending";render()}};
+  $("partnerYes").onclick=()=>{if(state.phase==="pending"){state.phase="mutual";show("match")}};
+  $("partnerPass").onclick=clearCard;
+  $("withdraw").onclick=clearCard;
+  $("endIntro").onclick=clearCard;
+  $("reset").onclick=clearCard;
+  $("details").onclick=()=>$("detailDialog").showModal();
+  $("closeDetails").onclick=()=>$("detailDialog").close();
+  for(const k of ["photo","contact"]){
+    $(k+"Agree").onclick=()=>{if(state.phase==="mutual"&&state[k]===0){state[k]=1;render()}};
+    $(k+"Partner").onclick=()=>{if(state.phase==="mutual"&&state[k]===1){state[k]=2;render()}};
+  }
+  render();
+})();
+</script>
+</body>
+</html>

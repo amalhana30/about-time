@@ -46,7 +46,9 @@ function ready(env) {
     env.BACKEND_SECRET.length >= 64 && !!backendURL(env) &&
     typeof env.TURNSTILE_SECRET === "string" && env.TURNSTILE_SECRET.length > 0 &&
     typeof env.TURNSTILE_SITE_KEY === "string" &&
-    /^[A-Za-z0-9_-]{1,100}$/.test(env.TURNSTILE_SITE_KEY);
+    /^[A-Za-z0-9_-]{1,100}$/.test(env.TURNSTILE_SITE_KEY) &&
+    env.TURNSTILE_SITE_KEY !== env.TURNSTILE_SECRET &&
+    env.TURNSTILE_SITE_KEY !== env.BACKEND_SECRET;
 }
 function open(env) {
   return ready(env) && env.APPLICATIONS_ENABLED === "true" &&
@@ -107,20 +109,39 @@ export async function onRequest(ctx) {
       "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       {
         method: "POST",
-        headers: {"Content-Type": "application/x-www-form-urlencoded"},
-        body: new URLSearchParams({secret: env.TURNSTILE_SECRET, response: token}),
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({secret: env.TURNSTILE_SECRET.trim(), response: token}),
         redirect: "error"
       }
     );
-    if (!verification.ok) return error("verification_unavailable", 503);
-    const verified = await verification.json();
+    let verified = null;
+    try { verified = await verification.json(); } catch {}
+    if (!verification.ok || !verified || verified.success !== true) {
+      // Diagnostics contain only recognised error names and HTTP status, never raw output.
+      const known = ["missing-input-secret", "invalid-input-secret",
+        "missing-input-response", "invalid-input-response", "bad-request",
+        "timeout-or-duplicate", "internal-error"];
+      const codes = verified && Array.isArray(verified["error-codes"])
+        ? verified["error-codes"].filter(code => known.includes(code)) : [];
+      const diagnostic = "verification_http_" + verification.status +
+        (codes.length ? "_" + codes.join("_") : "");
+      return error(isCheck ? diagnostic : "verification_failed",
+        verification.ok ? 403 : 503);
+    }
     if (verified.success !== true || verified.hostname !== HOST ||
         verified.action !== (isCheck ? "connection_check" : "application")) {
-      return error("verification_failed", 403);
+      return error(isCheck ? "verification_hostname_or_action_mismatch" : "verification_failed", 403);
     }
 
     payload.secret = env.BACKEND_SECRET;
-    const result = await callGoogle(backendURL(env), payload);
+    let result;
+    try { result = await callGoogle(backendURL(env), payload); }
+    catch (err) {
+      const diagnostic = err && typeof err.message === "string" &&
+        /^google_(?:http_[0-9]{3}|unexpected_redirect|invalid_response)$/.test(err.message)
+        ? err.message : "google_connection_error";
+      return error(isCheck ? diagnostic : "connection_error", 502);
+    }
 
     if (isCheck && result.ok === true && result.ready === true) {
       return reply({ok: true, ready: true});
@@ -128,6 +149,9 @@ export async function onRequest(ctx) {
     if (!isCheck && result.ok === true &&
         result.applicantId === "AT-" + body.requestId) {
       return reply({ok: true, applicantId: result.applicantId});
+    }
+    if (isCheck && ["not_authorised", "invalid_request", "storage_error"].includes(result.error)) {
+      return error("google_" + result.error, 502);
     }
     if (result.error === "invalid_application") return error("invalid_application", 400);
     if (result.error === "applications_closed") return error("applications_closed", 503);
@@ -216,17 +240,18 @@ async function callGoogle(url, payload) {
   // Follow only that destination, using GET; never forward the secret/body.
   if ([301, 302, 303].includes(first.status)) {
     const location = first.headers.get("Location");
-    if (!location) throw new Error("unexpected_redirect");
+    if (!location) throw new Error("google_unexpected_redirect");
     const target = new URL(location, url);
     if (target.origin !== "https://script.googleusercontent.com" ||
-        target.username || target.password) throw new Error("unexpected_redirect");
+        target.username || target.password) throw new Error("google_unexpected_redirect");
     response = await fetch(target.href, {method: "GET", redirect: "error"});
   }
-  if (!response.ok || !/^application\/json\b/i.test(response.headers.get("Content-Type") || "")) {
-    throw new Error("backend_failed");
+  if (!response.ok) throw new Error("google_http_" + response.status);
+  if (!/^application\/json\b/i.test(response.headers.get("Content-Type") || "")) {
+    throw new Error("google_invalid_response");
   }
   const raw = await response.text();
-  if (raw.length > 5000) throw new Error("backend_failed");
+  if (raw.length > 5000) throw new Error("google_invalid_response");
   return JSON.parse(raw);
 }
 
@@ -239,19 +264,20 @@ function testPage(siteKey) {
 <style nonce="${nonce}">*{box-sizing:border-box}body{margin:0;min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(at 15% 15%,#d4edfa,transparent 65%),radial-gradient(at 100% 65%,#eacbf4,transparent 65%),#eef1fc;color:#243850;font:16px system-ui,sans-serif}main{max-width:420px;width:100%;padding:26px 20px;border:1px solid white;border-radius:26px;background:#ffffffb0;box-shadow:0 18px 60px #7885ba30}h1{font-size:26px;margin:0}h2{font-size:20px;margin-top:24px}p{line-height:1.5}button{width:100%;padding:15px;border:0;border-radius:30px;background:#405b96;color:white;font:600 16px system-ui;cursor:pointer}button:disabled{opacity:.45;cursor:default}#status{min-height:44px;font-weight:600;overflow-wrap:anywhere}.cf-turnstile{margin:16px 0;min-height:65px}</style>
 </head><body><main>
 <h1>About Time.</h1><small>The Single Logbook</small>
-<h2>Private connection test</h2><p>This checks your website's connection to the private Logbook. No applicant details or photos will be saved.</p>
+<h2>Private connection test</h2><small>Connection test v2</small><p>This checks your website's connection to the private Logbook. No applicant details or photos will be saved.</p>
 <div class="cf-turnstile" data-sitekey="${siteKey}" data-action="connection_check" data-size="flexible" data-callback="onVerified" data-expired-callback="onExpired" data-error-callback="onExpired"></div>
 <button id="test" disabled>Test connection</button><p id="status" role="status">Waiting for security check…</p>
 </main>
 <script nonce="${nonce}">
 let token = "";
+let previousResult = false;
 const button = document.getElementById("test");
 const status = document.getElementById("status");
-window.onVerified = function(t){token=t;button.disabled=false;status.textContent="Security check complete.";};
-window.onExpired = function(){token="";button.disabled=true;status.textContent="Security check expired. Please refresh or try again.";};
+window.onVerified = function(t){token=t;button.disabled=false;if(!previousResult)status.textContent="Security check complete.";};
+window.onExpired = function(){token="";button.disabled=true;if(!previousResult)status.textContent="Security check expired. Please refresh or try again.";};
 button.addEventListener("click",async function(){
   if(!token)return;
-  button.disabled=true;status.textContent="Checking connection…";
+  button.disabled=true;previousResult=true;status.textContent="Checking connection…";
   try{
     const r=await fetch("/api/apply",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({op:"check",token:token})});
     const data=await r.json();
